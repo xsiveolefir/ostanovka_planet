@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Астропрогноз: Стратегический анализ «Великого Стопора»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg-dark: #0a0e17;
+        --bg-card: #131a26;
+        --text-main: #e2e8f0;
+        --text-muted: #94a3b8;
+        --accent-gold: #cfa86e;
+        --accent-glow: rgba(207, 168, 110, 0.15);
+        --border-color: rgba(207, 168, 110, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        line-height: 1.6;
+        background-image: 
+            radial-gradient(circle at 15% 50%, rgba(20, 30, 50, 0.5), transparent 25%),
+            radial-gradient(circle at 85% 30%, rgba(30, 25, 45, 0.4), transparent 25%);
+        background-attachment: fixed;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 60px 0 80px;
+        position: relative;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 150px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+
+    h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 3.5rem;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        line-height: 1.2;
+    }
+
+    .intro-text {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        max-width: 800px;
+        margin: 0 auto 40px;
+        font-weight: 300;
+    }
+
+    .quote-block {
+        background: var(--bg-card);
+        border-left: 4px solid var(--accent-gold);
+        padding: 30px;
+        margin: 40px auto;
+        max-width: 850px;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .quote-block::before {
+        content: '"';
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 6rem;
+        color: var(--accent-glow);
+        line-height: 1;
+    }
+
+    .quote-text {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.6rem;
+        font-style: italic;
+        color: #fff;
+        position: relative;
+        z-index: 1;
+    }
+
+    .quote-author {
+        text-align: right;
+        margin-top: 15px;
+        color: var(--accent-gold);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .takeaways {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 80px;
+    }
+
+    .takeaway-card {
+        background: linear-gradient(145deg, var(--bg-card), #1a2233);
+        border: 1px solid var(--border-color);
+        padding: 30px;
+        border-radius: 8px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .takeaway-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px var(--accent-glow);
+    }
+
+    .takeaway-icon {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        display: inline-block;
+    }
+
+    .takeaway-text {
+        font-size: 1.1rem;
+        color: var(--text-main);
+    }
+
+    .section-title {
+        text-align: center;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.5rem;
+        color: var(--accent-gold);
+        margin: 60px 0 40px;
+        position: relative;
+    }
+
+    .zodiac-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 25px;
+    }
+
+    .zodiac-card {
+        background: var(--bg-card);
+        border-top: 3px solid var(--accent-gold);
+        padding: 30px 25px;
+        border-radius: 0 0 8px 8px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .zodiac-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at top right, var(--accent-glow), transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .zodiac-card:hover::before {
+        opacity: 1;
+    }
+
+    .zodiac-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.8rem;
+        color: var(--accent-gold);
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .zodiac-name span.sign-icon {
+        font-size: 1.5rem;
+        opacity: 0.7;
+    }
+
+    .zodiac-task {
+        font-size: 0.95rem;
+        color: var(--text-main);
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px dashed rgba(255,255,255,0.1);
+    }
+
+    .zodiac-angel {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-style: italic;
+    }
+
+    .zodiac-angel strong {
+        color: var(--accent-gold);
+        font-style: normal;
+    }
+
+    .practice-section {
+        background: linear-gradient(to right, #131a26, #0a0e17);
+        border: 1px solid var(--border-color);
+        padding: 50px;
+        margin: 80px 0;
+        border-radius: 12px;
+    }
+
+    .practice-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.2rem;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+    }
+
+    .practice-intro {
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+
+    .practice-list {
+        list-style: none;
+        counter-reset: my-awesome-counter;
+    }
+
+    .practice-list li {
+        counter-increment: my-awesome-counter;
+        margin-bottom: 15px;
+        padding-left: 40px;
+        position: relative;
+        color: var(--text-muted);
+    }
+
+    .practice-list li::before {
+        content: counter(my-awesome-counter) ".";
+        color: var(--accent-gold);
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 1.2rem;
+        font-family: 'Cormorant Garamond', serif;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 60px 0 20px;
+        border-top: 1px solid rgba(255,255,255,0.05);
+        margin-top: 60px;
+    }
+    
+    .footer-quote {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        color: var(--accent-gold);
+        font-size: 1.3rem;
+        max-width: 600px;
+        margin: 0 auto 20px;
+    }
+
+    @media (max-width: 768px) {
+        h1 { font-size: 2.5rem; }
+        .quote-text { font-size: 1.3rem; }
+        .practice-section { padding: 30px 20px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header class="hero">
+        <h1>Стратегический анализ<br>«Великого Стопора»</h1>
+        <p class="intro-text">Период с 24 по 31 июля 2026 года — это не пауза в движении, а засада хищника, точка абсолютной концентрации перед прыжком в иную реальность.</p>
+    </header>
+
+    <div class="quote-block">
+        <p class="quote-text">«Этот паралич внешней активности — сакральный ритм, необходимый для того, чтобы под давлением Ваш дух превратился из угля в алмаз.»</p>
+        <p class="quote-author">Энергетика периода</p>
+    </div>
+
+    <div class="takeaways">
+        <div class="takeaway-card">
+            <div class="takeaway-icon">🪐</div>
+            <p class="takeaway-text"><strong>Сатурн выстраивает жесткий хребет</strong>, блокируя внешнюю экспансию и требуя кристаллизации внутренней правды.</p>
+        </div>
+        <div class="takeaway-card">
+            <div class="takeaway-icon">🌑</div>
+            <p class="takeaway-text"><strong>Меркурий в Раке погружает в регресс</strong>, заставляя переоценить родовые сценарии и услышать тишину.</p>
+        </div>
+        <div class="takeaway-card">
+            <div class="takeaway-icon">⚖️</div>
+            <p class="takeaway-text">Единственный способ не быть раздавленным — <strong>трансформировать внешнее сопротивление во внутреннюю опору.</strong></p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Глубинный анализ по знакам зодиака</h2>
+
+    <div class="zodiac-grid">
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Овен <span class="sign-icon">♈</span></h3>
+            <p class="zodiac-task">Для Вас этот период станет проверкой на зрелость, так как Сатурн замирает в Вашем знаке, требуя дисциплины духа. Пока Марс в Близнецах провоцирует Вас на суетливые контакты, Венера в Деве настойчиво предлагает перевести Вашу огненную энергию в формат конкретной, почти ювелирной заботы о деталях быта и здоровья. Финансовые амбиции сейчас сталкиваются с необходимостью реформ — Плутон требует отказаться от старых методов давления ради новых стратегий влияния. Выбросьте 16 ненужных вещей из своего пространства, чтобы освободить место для новой энергии. Проведите 24 часа в полном цифровом детоксе, отсекая лишние информационные шумы. Зафиксируйте три сновидения сразу после пробуждения, в них скрыт ключ к Вашему следующему шагу.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие зашифровано в числе 17:</strong> Ангелы восхищены Вашей уверенностью и говорят, что Ваши позитивные утверждения уже воплощаются в жизнь, не сдавайтесь. Ваша внутренняя трансформация станет фундаментом для устойчивости Вашего соседа по зодиаку.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Телец <span class="sign-icon">♉</span></h3>
+            <p class="zodiac-task">Ваша задача в «Великом Стопоре» — пересмотреть фундамент своих ценностей, не позволяя критичности Венеры в Деве отравить Ваши отношения. Марс в Близнецах стимулирует финансовую активность, но стационарность управителей требует от Вас не рывка, а глубокой ревизии ресурсов. Оппозиция Юпитер-Плутон заставит Вас выбирать между личным комфортом и требованиями будущего. Начните практику тотальной благодарности за каждый имеющийся у Вас материальный ресурс. Выполните серию мягких телесных практик на растяжку, чтобы снять сатурнианские блоки в мышцах. Запишите видеообращение к себе будущему, четко сформулировав свои ценности.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 82:</strong> верьте, что о Ваших финансах позаботятся, доверьтесь Богу и ангелам, всё устроится. Ваша обретенная стабильность станет опорой для перемен, которые ждут Близнецов.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Близнецы <span class="sign-icon">♊</span></h3>
+            <p class="zodiac-task">Марс в Вашем знаке дает энергию хищника, но Ваш управитель Меркурий замер, лишая Вас привычной маневренности. Это конфликт между импульсом к действию и ментальной блокировкой. Венера в Деве призывает навести идеальный порядок в семейных делах, в то время как Плутон требует честности в финансовых обязательствах. Записывайте все интуитивные озарения в блокнот, не пытаясь реализовать их немедленно. Сделайте 16 глубоких циклов дыхания «квадрат» в моменты ментального напряжения. Создайте фотоколлаж своих достижений за последний год, чтобы визуализировать свою силу.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 111:</strong> Ваши мысли материализуются мгновенно, поэтому сосредоточьтесь на желаемом и доверьте страхи Небесам. Укротив ментальный хаос, Вы передаете эстафету глубинной чувствительности Раков.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Рак <span class="sign-icon">♋</span></h3>
+            <p class="zodiac-task">Меркурий замирает в Вашем знаке, делая Вас проводником коллективного бессознательного этой недели. Венера в Деве помогает Вам структурировать чувства, превращая их в конкретную помощь близким. Оппозиция Юпитера и Плутона может потребовать жесткого отказа от привычных, но изживших себя источников дохода. Проведите ритуал прощения себя за прошлые ошибки, записав их на бумаге и уничтожив её. Проведите медитацию у воды или примите ванну с солью, представляя, как растворяются внутренние барьеры. Зафиксируйте 5 своих главных качеств, которыми Вы гордитесь.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 22:</strong> Ангелы видят, что ответ на Ваши молитвы уже пришел, сохраняйте терпение и равновесие. Ваша эмоциональная чистота станет светом для самореализации Львов.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Лев <span class="sign-icon">♌</span></h3>
+            <p class="zodiac-task">Юпитер в Вашем знаке жаждет экспансии, но Плутон в оппозиции требует тотальной трансформации Вашего «Я». «Великий Стопор» — это время, когда Вам нужно временно уйти в тень, чтобы Ваше сияние не стало разрушительным. Венера в Деве подскажет, как монетизировать таланты через системный труд. Организуйте личный ретрит в тишине на 24 часа. Составьте список из 10 своих достижений, которые требуют системного развития. Сделайте анонимное доброе дело, укрепляя свой дух без внешней похвалы.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 8:</strong> это знак бесконечного потока идей и ресурсов для Вашей жизненной задачи, богатство идет к Вам. Ваше осознанное самоограничение вдохновит на труд практичных Дев.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Дева <span class="sign-icon">♍</span></h3>
+            <p class="zodiac-task">Венера в Вашем знаке делает Вас эталоном заботы, но стационарный Меркурий может вызвать интеллектуальный ступор. Марс в Близнецах разрывает Вас между карьерой и личными интересами, а оппозиция Юпитер-Плутон заставляет менять долгосрочные планы. Внедрите ежедневную практику осознанной ходьбы по 30 минут, фокусируясь на ощущениях в стопах. Проведите детальную ревизию своего бюджета, исключая все деструктивные траты. Изучите одно новое эзотерическое понятие или символ.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 27:</strong> Ваш оптимизм привлекает прекрасные ситуации и отношения, продолжайте в том же духе. Ваш системный подход подготовит почву для дипломатии Весов.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Весы <span class="sign-icon">♎</span></h3>
+            <p class="zodiac-task">Для Вас период связан с поиском баланса под давлением Сатурна, требующего внутренней дисциплины. Венера в Деве направляет Ваше внимание на служение и внутреннюю чистоту. Оппозиция Юпитера и Плутона затронет темы Вашего истинного предназначения. Пройдите трехдневный курс мягкого очищения организма. Создайте арт-объект или коллаж, отражающий Ваше текущее состояние. Каждое утро медитируйте на числовые коды периода.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 2:</strong> всё хорошо сейчас и будет хорошо впредь, Ваша надежда выведет Вас к свету. Ваша гармония поможет Скорпионам пройти через их глубокую трансформацию.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Скорпион <span class="sign-icon">♏</span></h3>
+            <p class="zodiac-task">Ваш управитель Плутон находится в эпицентре битвы с Юпитером, а «Великий Стопор» принуждает Вас к встрече со своей Тенью. Венера в Деве поможет найти опору в кругу верных соратников, а Марс в Близнецах требует осторожности с чужими ресурсами. Выполните практику «Письмо себе», глубоко погружаясь в анализ своих ресурсов. Выбросьте 16 предметов, которые напоминают Вам о неудачах. Запишите видео-размышление о своих кармических уроках.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 55:</strong> пришло время расстаться со старым и поприветствовать новое, эти перемены благословенны. Ваша смелость станет примером для Стрельцов.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Стрелец <span class="sign-icon">♐</span></h3>
+            <p class="zodiac-task">Юпитер стоит в оппозиции к Плутону, создавая колоссальное напряжение в сфере Вашего влияния. Сатурн в Овне требует от Вас жесткой творческой дисциплины. Венера в Деве призывает обратить внимание на детали в профессиональной сфере, которые Вы привыкли игнорировать. Напишите стратегический план развития своего главного проекта на год вперед. Проведите один день в полном молчании. Выполните комплекс упражнений для позвоночника, укрепляя свою опору.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 7:</strong> Вы на верном пути, результат превзойдет ожидания, божественная сила поддерживает Вас. Ваша вера проложит путь к ответственности Козерогов.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Козерог <span class="sign-icon">♑</span></h3>
+            <p class="zodiac-task">Сатурн замирает, и Вы чувствуете это физически как необходимость остановиться и «собрать камни». Венера в Деве благоволит обучению через практику, а Марс в Близнецах приносит много мелких хлопот, которые стоит делегировать. Составьте список своих достижений за последние 7 лет. Выполните энергетическую практику заземления (цигун или йога). Проведите час в медитации, обращаясь к своим небесным покровителям.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 30:</strong> Бог и вознесенные учителя полностью Вас поддерживают, уверенно идите к своей мечте. Ваша мудрость станет основой для инноваций Водолеев.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Водолей <span class="sign-icon">♒</span></h3>
+            <p class="zodiac-task">Плутон в Вашем знаке вступает в битву за Ваше будущее. «Великий Стопор» призывает Вас не ломать старые структуры силой, а дать им уйти естественным путем. Венера в Деве напоминает о необходимости финансовой чистоты и внимательности к деталям контрактов. Используйте метафорические карты для работы с подсознанием. Проведите 16 часов без гаджетов, погружаясь в созерцание. Помогите кому-то из Вашего окружения решить материальную проблему делом, а не советом.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 19:</strong> верьте в себя и свою жизненную задачу, Вы готовы следовать за мечтой. Ваш футуризм обретет глубину в океане Рыб.</p>
+        </div>
+
+        <div class="zodiac-card">
+            <h3 class="zodiac-name">Рыбы <span class="sign-icon">♓</span></h3>
+            <p class="zodiac-task">Ваш управитель Нептун требует тотальной искренности с собой. Слабость, которую Вы можете ощущать, — это сигнал о необходимости духовной подпитки. Венера в Деве призывает Вас к практичности в партнерстве, а Сатурн учит управлению ресурсами. Начните вести подробный дневник сновидений. Создайте серию фотографий или рисунков, отражающих Ваши чувства. Выполните практику прощения всех прошлых партнеров, отпуская энергетические связи.</p>
+            <p class="zodiac-angel"><strong>Ваше Ангельское напутствие — число 44:</strong> прямо сейчас ангелы шлют Вам любовь и поддержку, прислушайтесь к своей интуиции. Ваш опыт завершает цикл, подготавливая всю Стаю к итогам периода.</p>
+        </div>
+    </div>
+
+    <div class="practice-section">
+        <h2 class="practice-title">Практикум: «Письмо себе в Великий Стопор»</h2>
+        <p class="practice-intro">Письменная практика в период стационарности — это способ заземлить хаос подсознания. Когда внешние опоры исчезают, Ваше письмо становится Вашим якорем.</p>
+        
+        <ul class="practice-list">
+            <li>Подготовьте сакральное пространство: тишина, свечи, глубокое дыхание.</li>
+            <li>Начните с честного описания своих эмоций, какими бы они ни казались.</li>
+            <li>Ответьте на глубинные вопросы: Что вызывает стресс? Что я готов оставить в прошлом? Какие у меня есть ресурсы? За что я готов себя простить?</li>
+            <li>Завершите письмо словами безусловной любви и принятия себя.</li>
+            <li>Оставьте текст на 3 дня. В тишине Сатурна родятся решения, не слышные в шуме Марса.</li>
+        </ul>
+    </div>
+
+    <footer class="footer">
+        <p class="footer-quote">"Когда Сатурн останавливает время, побеждает тот, кто умеет слышать тишину."</p>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Ваш внутренний свет — единственное, что не подвержено регрессу.</p>
+    </footer>
+</div>
+
+</body>
+</html>
